@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Carl Friedrik × Turtle House</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2EDE6; --paper:#E8E1D7; --ink:#221C18; --muted:#776D64; --line:#D9CFC3;
+    --cognac:#8C4A27; --esp:#241C17; --cream:#F2EDE6;
+    --pad:clamp(22px,5vw,80px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+  section{padding:clamp(64px,10vw,140px) 0;border-bottom:1px solid var(--line)}
+  .dark{background:var(--esp);color:var(--cream);box-shadow:0 0 0 100vmax var(--esp);clip-path:inset(0 -100vmax);border-bottom:0}
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cognac);font-weight:500;margin-bottom:22px}
+  .dark .label{color:#C99A78}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  h1{font-size:clamp(52px,9vw,124px);line-height:.95}
+  h2{font-size:clamp(38px,5.6vw,72px);line-height:1.02}
+  h3{font-size:clamp(28px,3vw,38px);line-height:1.05}
+  em{font-style:italic}
+  .lead{font-size:clamp(17px,1.8vw,20px);color:var(--muted);max-width:640px;margin-top:26px}
+  .dark .lead,.dark .meta{color:rgba(242,237,230,.66)}
+
+  /* hero */
+  .top{display:flex;justify-content:space-between;gap:16px;padding:24px 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,230,.6);border-bottom:1px solid rgba(242,237,230,.14)}
+  .hero{padding-top:0}
+  .hero .inner{padding-top:clamp(64px,12vw,170px)}
+  .hero .meta{margin-top:56px;font-size:13px;letter-spacing:.04em}
+
+  /* notice */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,110px);align-items:start}
+  .focus{list-style:none;border-top:1px solid var(--line)}
+  .focus li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:10px}
+  .focus i{font:italic 400 22px/1.2 'Cormorant Garamond',serif;color:var(--cognac)}
+  .focus b{display:block;font-weight:600;font-size:17px}
+  .focus span{color:var(--muted);font-size:15px}
+
+  /* ideas */
+  .idea{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,6vw,96px);align-items:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+  .idea:first-of-type{border-top:0;padding-top:clamp(28px,4vw,48px)}
+  .idea.flip .txt{order:2}
+  .idea .no{font:italic 400 18px 'Cormorant Garamond',serif;color:var(--cognac);margin-bottom:10px}
+  .idea p{color:var(--muted);margin-top:16px;max-width:480px}
+  .idea .shots{margin-top:20px;font-size:14px;color:var(--ink);max-width:480px}
+  .idea .shots span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:0 6px 8px 0;background:var(--paper)}
+  .frame{position:relative;border-radius:4px;overflow:hidden;background:#1c1714;cursor:pointer}
+  .frame video{display:block;width:100%;height:100%;object-fit:cover}
+  .v916{aspect-ratio:9/16;max-width:380px;margin:0 auto;width:100%}
+  .v169{aspect-ratio:16/9}
+  .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:1px solid rgba(242,237,230,.7);border-radius:50%;background:rgba(36,28,23,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:opacity .25s;pointer-events:none}
+  .play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--cream)}
+  .frame.on .play{opacity:0}
+  .refnote{position:absolute;left:12px;bottom:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,237,230,.85);background:rgba(36,28,23,.45);padding:4px 8px;border-radius:2px}
+
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,16px);margin-top:clamp(28px,4vw,48px)}
+  .photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block}
+  .small{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* rhythm */
+  .weeks{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+  .weeks li{padding:24px 22px 8px 0;border-right:1px solid var(--line);margin-right:22px}
+  .weeks li:last-child{border-right:0;margin-right:0}
+  .weeks small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cognac);margin-bottom:14px}
+  .weeks b{display:block;font:400 26px/1.1 'Cormorant Garamond',serif;margin-bottom:8px}
+  .weeks span{color:var(--muted);font-size:15px}
+
+  /* our work */
+  .ours{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px);margin-top:clamp(32px,5vw,56px)}
+  .ours .frame{aspect-ratio:9/16}
+  .cap{padding-top:12px;font-size:14px}
+  .cap b{display:block;font-weight:600}
+  .cap span{color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:11px 18px;border:1px solid var(--line);border-radius:999px}
+
+  /* pricing */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(32px,5vw,56px)}
+  .tier{background:var(--paper);border-radius:4px;padding:30px 26px 28px;display:flex;flex-direction:column}
+  .tier.pick{background:var(--esp);color:var(--cream)}
+  .tier small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cognac)}
+  .tier.pick small{color:#C99A78}
+  .tier h3{margin:14px 0 6px}
+  .tier .from{font-size:14px;color:var(--muted);margin-bottom:20px}
+  .tier.pick .from{color:rgba(242,237,230,.66)}
+  .tier .from b{font:400 30px 'Cormorant Garamond',serif;color:var(--ink);margin-left:4px}
+  .tier.pick .from b{color:var(--cream)}
+  .tier ul{list-style:none;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+  .tier.pick ul{border-color:rgba(242,237,230,.16)}
+  .tier li{padding:5px 0 5px 18px;position:relative}
+  .tier li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:1px;background:currentColor;opacity:.5}
+  .terms{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(36px,5vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+  .terms b{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .terms span{font-size:14px;color:var(--muted)}
+
+  /* next */
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+  .btns a{color:var(--esp);background:var(--cream);text-decoration:none;font-weight:500;font-size:15px;padding:13px 22px;border-radius:999px}
+  .btns a.ghost{background:transparent;color:var(--cream);border:1px solid rgba(242,237,230,.35)}
+  .sig{margin-top:56px;font-size:14px;color:rgba(242,237,230,.6)}
+  .sig b{display:block;color:var(--cream);font-weight:500;font-size:16px}
+  .sig a{color:inherit}
+
+  @media (max-width:900px){
+    .two,.idea{grid-template-columns:1fr}
+    .idea.flip .txt{order:0}
+    .weeks{grid-template-columns:1fr 1fr}
+    .weeks li:nth-child(2){border-right:0;margin-right:0}
+    .tiers{grid-template-columns:1fr}
+    .terms{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .top span:last-child{display:none}
+    .photos{grid-template-columns:1fr 1fr}
+    .ours{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
+    .ours::-webkit-scrollbar{display:none}
+    .ours figure{flex:0 0 72%;scroll-snap-align:center}
+    .v916{max-width:none;width:82%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero dark">
+    <div class="top"><span>Carl Friedrik × Turtle House</span><span>458 Broadway, SoHo</span></div>
+    <div class="inner">
+      <div class="label">A few ideas for New York</div>
+      <h1>458 Broadway,<br><em>in motion.</em></h1>
+      <p class="lead">Ideas, references and how we would work together, put together for Santiago and the Carl Friedrik team.</p>
+      <p class="meta">Turtle House Productions · New York · December 2026</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">01 · What we see</div>
+        <h2>London has the campaigns. <em>Broadway is ready for its own story.</em></h2>
+      </div>
+      <div>
+        <p class="lead" style="margin-top:0">The SoHo flagship is made to be experienced: the gallery up front, the traveller's salon at the back, personalisation at the counter. Most people will meet it first on their phone. We would like that first look to feel like walking in.</p>
+        <ul class="focus" style="margin-top:34px">
+          <li><i>i</i><div><b>Make the store a destination</b><span>Give people a reason to come and see it, touch it, try it.</span></div></li>
+          <li><i>ii</i><div><b>Give the reels a New York rhythm</b><span>More motion alongside the beautiful stills, filmed close to home.</span></div></li>
+          <li><i>iii</i><div><b>Let people feel the quality</b><span>Materials, weight, sound and detail, the things a photo can't carry.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">02 · Ideas</div>
+    <h2>Four directions <em>for film.</em></h2>
+
+    <div class="idea">
+      <div class="txt">
+        <div class="no">One</div>
+        <h3>Step Inside</h3>
+        <p>A short film of the store as people really use it. From the cast iron facade on Broadway through the door, hands on aluminium, a case rolled across the floor, a coffee in the lounge, initials pressed at the counter.</p>
+        <div class="shots"><span>Broadway to the door</span><span>The gallery</span><span>The lounge</span><span>Personalisation</span></div>
+      </div>
+      <div class="frame v916"><video src="v/store.mp4" poster="v/store.jpg" playsinline preload="none"></video><span class="play"></span><span class="refnote">Reference</span></div>
+    </div>
+
+    <div class="idea flip">
+      <div class="txt">
+        <div class="no">Two</div>
+        <h3>Material Studies</h3>
+        <p>A recurring reel series, one piece at a time. The ribs of the aluminium, the rivets, the grain of the leather, the click of the lock, the wheels on SoHo cobblestone. Quiet, close and slow enough to feel the quality.</p>
+        <div class="shots"><span>Macro details</span><span>Sound design</span><span>One product per reel</span></div>
+      </div>
+      <div class="frame v916"><video src="v/detail.mp4" poster="v/detail.jpg" playsinline preload="none"></video><span class="play"></span><span class="refnote">Reference</span></div>
+    </div>
+
+    <div class="idea">
+      <div class="txt">
+        <div class="no">Three</div>
+        <h3>Packed in SoHo</h3>
+        <p>One traveller, one evening. Packing in the salon, out onto Broadway, a yellow cab, the bridge, the departures board. A New York trip told in under a minute, with the case always in frame.</p>
+        <div class="shots"><span>The salon</span><span>Broadway at dusk</span><span>Cab and bridge</span><span>Departure</span></div>
+      </div>
+      <div class="frame v916"><video src="v/travel.mp4" poster="v/travel.jpg" playsinline preload="none"></video><span class="play"></span><span class="refnote">Reference</span></div>
+    </div>
+
+    <div class="idea flip">
+      <div class="txt">
+        <div class="no">Four</div>
+        <h3>Regent Street to Broadway</h3>
+        <p>Two flagships, one walk. The same case match cut between London and New York, street to street, door to door. We film the New York side; the London side can come from your own archive or a partner there.</p>
+        <div class="shots"><span>Match cuts</span><span>London × New York</span><span>Vertical and wide</span></div>
+      </div>
+      <div class="frame v169"><video src="v/city.mp4" poster="v/city.jpg" playsinline preload="none"></video><span class="play"></span><span class="refnote">Reference</span></div>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,80px)">
+      <h3>And for photography</h3>
+      <p class="lead" style="margin-top:12px">The case in real city life: a café counter, an old doorway, a cobbled street, warm light, people mid-moment rather than posed. Shot around SoHo and the store.</p>
+      <div class="photos">
+        <img src="v/p1.jpg" alt="Travellers at a café counter with luggage" loading="lazy">
+        <img src="v/p2.jpg" alt="Suitcase by a city doorway" loading="lazy">
+        <img src="v/p3.jpg" alt="Traveller at a café terrace with a suitcase" loading="lazy">
+        <img src="v/p4.jpg" alt="Traveller walking on a cobbled street" loading="lazy">
+      </div>
+      <p class="small">All references on this page are from other brands and are here for mood only.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">03 · How we work</div>
+    <h2>A simple <em>monthly rhythm.</em></h2>
+    <ol class="weeks">
+      <li><small>Week one</small><b>Ideas</b><span>We bring concepts for the month, built around your launches and the store calendar.</span></li>
+      <li><small>Week two</small><b>Storyboard</b><span>Shot by shot boards and a short shot list, approved by your team before we film.</span></li>
+      <li><small>Week three</small><b>Shoot</b><span>One focused day at 458 Broadway and around SoHo, during quiet hours if you prefer.</span></li>
+      <li><small>Week four</small><b>Delivery</b><span>Edited, color graded and ready to post, in vertical and wide.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">04 · Who we are</div>
+        <h2>Turtle House <em>Productions</em></h2>
+      </div>
+      <p class="lead" style="margin-top:0">A photo and video studio working in New York. From Istanbul to New York, we have produced commercials, brand content and events for brands like Red Bull, Nestlé, Samsung, Kérastase, Dove and Regnum Carya. Today we work with brands, hotels and restaurants across New York, New Jersey, Washington, D.C. and Miami.</p>
+    </div>
+    <div class="ours">
+      <figure>
+        <div class="frame"><video src="https://turtlehouseproductions.com/media/reels/reel-showroom.mp4" poster="https://turtlehouseproductions.com/media/reels/reel-showroom.jpg" playsinline preload="none"></video><span class="play"></span></div>
+        <figcaption class="cap"><b>Showroom walkthrough</b><span>Woodbridge Kitchen &amp; Bath</span></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video src="https://turtlehouseproductions.com/media/reels/reel-lespecialita-caviar.mp4" poster="https://turtlehouseproductions.com/media/reels/reel-lespecialita-caviar.jpg" playsinline preload="none"></video><span class="play"></span></div>
+        <figcaption class="cap"><b>Detail and texture</b><span>Le Specialità, Coconut Grove</span></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video src="https://turtlehouseproductions.com/media/reels/reel3.mp4" poster="https://turtlehouseproductions.com/media/reels/reel3.jpg" playsinline preload="none"></video><span class="play"></span></div>
+        <figcaption class="cap"><b>Space and atmosphere</b><span>Hospitality</span></figcaption>
+      </figure>
+    </div>
+    <div class="links">
+      <a href="https://turtlehouseproductions.com/work">See more work →</a>
+      <a href="https://youtu.be/Q8y72Xq3nEE">A longer brand film →</a>
+      <a href="https://instagram.com/turtlehouseprod">@turtlehouseprod</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">05 · Working together</div>
+    <h2>Three ways <em>to start.</em></h2>
+    <p class="lead">Starting points to help with planning. Every project gets its own quote once we know the brief.</p>
+    <div class="tiers">
+      <div class="tier">
+        <small>One project</small>
+        <h3>A single film</h3>
+        <p class="from">from<b>$4,800</b></p>
+        <ul>
+          <li>Concept and storyboard</li>
+          <li>One shoot day</li>
+          <li>Hero film, 30 to 60 seconds, vertical and wide</li>
+          <li>3 short cut downs for reels</li>
+          <li>15 edited photographs</li>
+        </ul>
+      </div>
+      <div class="tier pick">
+        <small>Monthly</small>
+        <h3>The SoHo series</h3>
+        <p class="from">from<b>$3,900</b> / month</p>
+        <ul>
+          <li>Monthly ideas and storyboards</li>
+          <li>One shoot day each month</li>
+          <li>4 reels, ready to post</li>
+          <li>12 edited photographs</li>
+          <li>Three month start</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <small>Moments</small>
+        <h3>Events in store</h3>
+        <p class="from">from<b>$1,200</b></p>
+        <ul>
+          <li>Openings, launches, personalisation days</li>
+          <li>Up to 3 hours on site</li>
+          <li>1 recap reel</li>
+          <li>20 edited photographs</li>
+          <li>Preview within 48 hours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="terms">
+      <div><b>Usage</b><span>Organic social, website, email and in-store screens included. Paid ads and print quoted separately.</span></div>
+      <div><b>Revisions</b><span>One round per edit, small tweaks always welcome.</span></div>
+      <div><b>Lead time</b><span>About two weeks to plan a shoot. Events with a few days' notice.</span></div>
+      <div><b>Turnaround</b><span>First photos within a week, final edits in 7 to 12 business days.</span></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="label">Next step</div>
+    <h2>Whenever 2027 planning starts, <em>we're a short walk away.</em></h2>
+    <p class="lead">Happy to come by 458 Broadway, walk the store with you and talk through any of these ideas, or jump on a quick call.</p>
+    <div class="btns">
+      <a href="mailto:hi@turtlehouseproductions.com?subject=Carl%20Friedrik%20%C3%97%20Turtle%20House">hi@turtlehouseproductions.com</a>
+      <a class="ghost" href="tel:+14074709303">407 470 9303</a>
+    </div>
+    <p class="sig"><b>Leyla</b>Turtle House Productions · <a href="https://turtlehouseproductions.com">turtlehouseproductions.com</a> · @turtlehouseprod</p>
+  </section>
+
+</div>
+<script>
+{
+  const frames=[...document.querySelectorAll('.frame')];
+  const stop=f=>{const v=f.querySelector('video');v.pause();f.classList.remove('on')};
+  frames.forEach(f=>{
+    const v=f.querySelector('video');
+    f.addEventListener('click',()=>{
+      if(f.classList.contains('on')){stop(f);return}
+      frames.forEach(o=>o!==f&&stop(o));
+      f.classList.add('on'); v.play().catch(()=>f.classList.remove('on'));
+    });
+    v.addEventListener('ended',()=>{stop(f);v.currentTime=0;v.load()});
+  });
+}
+</script>
+</body>
+</html>
