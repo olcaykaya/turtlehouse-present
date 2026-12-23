@@ -1,2 +1,7 @@
+User-agent: facebookexternalhit
+Allow: /ig/
+Disallow: /
+
 User-agent: *
+Allow: /ig/
 Disallow: /
