@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Silent H New York, from Turtle House Productions</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6b1f1c">
+<link rel="preload" href="tall.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Tall;src:url(tall.woff2) format("woff2");font-weight:300 700;font-stretch:25% 151%;font-display:block}
+:root{--booth:#6b1f1c;--bank:#3d5a66;--marble:#f3f1ed;--ink:#1d1211;--plaster:#efe4d6;--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--booth);color:var(--plaster);font:400 clamp(17px,1.2vw,20px)/1.55 Tall,system-ui,sans-serif;font-variation-settings:"wdth" 108;overflow-x:clip}
+p{max-width:34em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img,video{display:block}
+.tall{font-weight:420;line-height:.88;font-variation-settings:"wdth" 25,"YOPQ" 36,"opsz" 144;font-kerning:normal;text-wrap:balance}
+
+/* lines that grow from wide to upright while keeping one width */
+.grow{display:flex;flex-direction:column;justify-content:flex-end;line-height:1}
+.grow span{display:block;white-space:nowrap;width:max-content;font-weight:420}
+
+/* opening */
+.open{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.say{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px) var(--pad);min-width:0;gap:28px}
+.from{display:flex;justify-content:space-between;gap:24px;font-size:.92em}
+.first{height:100svh;aspect-ratio:9/16;position:relative}
+.film{position:relative;overflow:hidden;background:#000}
+.film video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.sound{position:absolute;right:14px;bottom:14px;border:0;border-radius:99px;padding:.7em 1.15em;min-height:44px;background:rgba(20,10,8,.62);color:#fff;font:inherit;font-size:15px;line-height:1.2;cursor:pointer}
+.sound:hover{background:rgba(20,10,8,.85)}
+.open .grow{flex:1}
+
+/* letter */
+.letter{padding:clamp(72px,11vw,170px) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.letter div{grid-column:5/12;font-size:clamp(21px,2vw,31px);line-height:1.42}
+.letter p{max-width:29em}
+.letter p+p{margin-top:.9em}
+
+/* wide to upright */
+.turn{background:var(--bank);height:330svh}
+.hold{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,110px);align-items:center;padding:0 clamp(20px,9vw,150px) 0 var(--pad);overflow:hidden}
+.phone{height:min(84svh,860px);aspect-ratio:9/16;background:#000;border-radius:clamp(22px,2.6vw,38px);overflow:hidden;display:flex;align-items:center;box-shadow:0 0 0 9px #14100f}
+.phone img{width:100%;height:31.64%;object-fit:cover;object-position:27% 40%}
+.words{min-width:0;display:flex;flex-direction:column;gap:clamp(20px,3.4vh,40px)}
+.swap{display:grid}
+.swap p{grid-area:1/1;max-width:27em;transition:opacity .35s}
+.swap p[hidden]{display:block;opacity:0;visibility:hidden}
+.after{background:var(--bank);padding:clamp(20px,4vw,60px) var(--pad) clamp(80px,11vw,170px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.after div{grid-column:5/12}
+.after p+p{margin-top:1em}
+
+/* films */
+.films{background:#000;color:#f6efe6}
+.films>h2,.ideas>h2,.month>h2{font-size:clamp(96px,21vw,370px);padding:clamp(64px,8vw,120px) var(--pad) clamp(36px,5vw,72px)}
+.row{display:grid;grid-template-columns:repeat(3,1fr)}
+.row .film{aspect-ratio:9/16}
+.row figcaption{padding:24px clamp(20px,2.4vw,40px) clamp(64px,8vw,120px)}
+.row figure:first-child figcaption{padding-left:var(--pad)}
+.row h3{font-weight:560;font-size:1.12em;line-height:1.3;margin-bottom:.5em}
+figure{margin:0}
+
+/* ideas */
+.ideas,.rates{background:var(--marble);color:var(--ink)}
+.idea{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:0 var(--pad) clamp(72px,9vw,150px);align-items:end}
+.shot{grid-column:1/6;position:relative;aspect-ratio:9/16;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot b{position:absolute;left:0;right:0;text-align:center;padding:0 16%;color:#fff;font-weight:560;font-size:clamp(20px,2vw,31px);line-height:1.22;text-shadow:0 1px 14px rgba(0,0,0,.65);text-wrap:balance}
+.plan{grid-column:7/13}
+.idea:nth-of-type(even) .shot{grid-column:8/13;order:2}
+.idea:nth-of-type(even) .plan{grid-column:1/7}
+.plan h3{font-size:clamp(88px,16vw,280px);margin-bottom:.24em}
+.plan dl{margin-top:1.7em;max-width:34em}
+.plan dl div{display:grid;grid-template-columns:7.2em 1fr;gap:16px;padding:.85em 0;border-top:1px solid rgba(29,18,17,.22)}
+.plan dt{font-weight:560}
+.plan dd{margin:0}
+.note{padding:0 var(--pad) clamp(64px,8vw,120px)}
+
+/* month */
+.month{background:var(--bank)}
+.month .lay{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:0 var(--pad) clamp(80px,10vw,160px);align-items:start}
+.why{grid-column:1/5;position:sticky;top:12vh}
+.why p+p{margin-top:.9em}
+.grid{grid-column:6/13;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid li{position:relative;aspect-ratio:3/4;overflow:hidden;padding:7%;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;background:var(--booth)}
+.grid li.photos{background:var(--marble);color:var(--ink)}
+.grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.grid b{position:relative;font-weight:420;font-size:43cqw;line-height:.86;text-wrap:wrap}
+.grid span{position:relative;font-size:clamp(12px,7cqw,17px);line-height:1.2}
+
+/* rates */
+.rates{padding:clamp(64px,8vw,120px) var(--pad) clamp(80px,10vw,160px)}
+.rates h2{font-size:clamp(96px,21vw,370px);margin-bottom:.22em}
+.rate{display:grid;grid-template-columns:repeat(12,1fr);gap:6px 24px;padding:clamp(22px,2.4vw,36px) 0;border-top:1px solid var(--ink)}
+.rate h3{grid-column:1/5;font-weight:500;font-size:clamp(23px,2.1vw,33px);line-height:1.2}
+.rate p{grid-column:5/10}
+.rate strong{grid-column:10/13;text-align:right;font-weight:500;font-size:clamp(23px,2.1vw,33px);line-height:1.2;font-feature-settings:"lnum","tnum"}
+.terms{border-top:1px solid var(--ink);padding-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:repeat(12,1fr);gap:1em 24px}
+.terms div{grid-column:5/12}
+.terms p+p{margin-top:.8em}
+
+.packs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.packs li{padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column}
+.packs li:first-child{padding-left:0}
+.packs .mid{background:var(--booth);color:var(--plaster)}
+.packs b{font-weight:420;font-size:clamp(130px,17vw,290px);margin-bottom:.1em}
+.packs h3,.big h3{font-weight:500;font-size:clamp(21px,1.7vw,27px);line-height:1.25;margin-bottom:.45em}
+.packs p{max-width:22em}
+.packs dl{margin-top:auto;padding-top:30px}
+.packs dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:.7em 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.packs dd{margin:0;font-weight:500;font-size:1.35em;font-feature-settings:"tnum"}
+.extra{padding:26px 0 clamp(56px,7vw,100px)}
+.big{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) max(9.5em,13vw);gap:20px clamp(24px,4vw,64px);align-items:center;border-top:1px solid var(--ink);padding:clamp(28px,3vw,44px) 0}
+.frame{aspect-ratio:16/9;background:url(v/room.jpg) 27% 40%/cover}
+.frame.still{background:url(v/table.jpg) 50% 58%/cover}
+.big strong{white-space:nowrap;text-align:right;font-weight:500;font-size:clamp(23px,2.1vw,33px)}
+
+/* close */
+.close{padding:clamp(72px,10vw,150px) var(--pad) clamp(32px,4vw,56px)}
+.close h2{font-size:clamp(96px,21vw,370px);margin-bottom:.2em}
+.close p{font-size:clamp(20px,1.8vw,27px);line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 clamp(72px,10vw,150px)}
+.acts a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.6em;text-decoration:none;border:1px solid var(--plaster)}
+.acts a:first-child{background:var(--plaster);color:var(--booth)}
+.acts a:hover{background:#fff;color:var(--booth)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.92em}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+ .open{grid-template-columns:1fr;min-height:0}
+ .say{padding-bottom:26px;gap:36px}
+ .from{font-size:14px;white-space:nowrap;gap:12px}
+ .open .grow{flex:none}
+ .first{height:auto;width:100%}
+ .letter,.after,.terms{display:block}
+ .turn{height:300svh}
+ .hold{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:26px;padding:16px 20px}
+ .phone{height:min(56svh,560px);order:-1;box-shadow:0 0 0 7px #14100f}
+ .words{width:100%;gap:16px}
+ .row{grid-template-columns:1fr}
+ .row figcaption,.row figure:first-child figcaption{padding:20px var(--pad) 56px}
+ .films>h2,.ideas>h2,.month>h2,.rates h2,.close h2{font-size:28vw}
+ .plan h3{font-size:25vw}
+ .idea{display:block}
+ .shot{width:100%;margin-bottom:34px}
+ .shot b{font-size:clamp(24px,6.6vw,40px)}
+ .plan dl div{grid-template-columns:6.4em 1fr;gap:12px}
+ .month .lay{display:block}
+ .why{position:static;margin-bottom:36px}
+ .grid{margin:0 calc(var(--pad)*-1)}
+ .packs{grid-template-columns:1fr}
+ .packs li,.packs li:first-child{padding:26px var(--pad) 22px;margin:0 calc(var(--pad)*-1)}
+ .packs li+li{border-top:1px solid var(--ink)}
+ .packs b{font-size:42vw}
+ .big{grid-template-columns:1fr}
+ .big strong{text-align:left}
+ .rate{display:block}
+ .rate p{margin:.5em 0 .7em}
+ .rate strong{display:block;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.swap p{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="open">
+ <div class="say">
+  <div class="from"><span>Turtle House Productions</span><span>For Silent H New York</span></div>
+  <h1 class="grow" id="lead" aria-label="Your room is tall. Film it that way."><span aria-hidden="true">Your room is tall.</span><span aria-hidden="true">Film it that way.</span></h1>
+  <p>Playing here: happy hour at Le Specialità, Coconut Grove. Filmed and edited by us.</p>
+ </div>
+ <div class="film first"><video src="v/happyhour.mp4" poster="v/happyhour.jpg" muted loop playsinline preload="auto" aria-label="Happy hour at Le Specialità: aperitivo stand, caviar, a toast"></video><button class="sound" type="button">Turn sound on</button></div>
+</header>
+
+<section class="letter"><div>
+ <p>Hello Brooke,</p>
+ <p>Thank you for asking to see our work. Below you will find four restaurant films, three ideas made for your room on West 13th Street, a plan for your first month, and our rates.</p>
+ <p>While we were looking through your New York page, one thing stood out. We would start there.</p>
+</div></section>
+
+<section class="turn" id="turn"><div class="hold">
+ <div class="words">
+  <h2 class="grow" id="same" aria-label="Same room, held upright."><span aria-hidden="true">Same room,</span><span aria-hidden="true">held upright.</span></h2>
+  <div class="swap">
+   <p id="wideP">The films on your New York page are wide. On a phone, a wide film fills about a third of the screen. The rest goes unused.</p>
+   <p id="tallP" hidden>Turn the frame and the room fills all of it. The archer gets full height, and so do the tables, the lamps and the wall behind.</p>
+  </div>
+ </div>
+ <div class="phone"><img id="pic" src="v/room.jpg" alt="The Silent H dining room with the archer statue, first as a wide picture on a phone, then filling the whole screen"></div>
+</div></section>
+
+<section class="after"><div>
+ <p>Instagram is watched upright, one full screen at a time. It is often the first look people get at a new restaurant. Your Toronto page already posts mostly upright films, and we think New York should too.</p>
+ <p>We frame for the tall screen on set, so nothing is cropped into shape afterwards. If you also need a wide version for the website, we plan it into the same day.</p>
+</div></section>
+
+<section class="films">
+ <h2 class="tall">Three more, all upright</h2>
+ <div class="row">
+  <figure><div class="film"><video data-src="v/justdrinks.mp4" poster="v/justdrinks.jpg" muted loop playsinline preload="none" aria-label="Just drinks and a few bites, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
+   <figcaption><h3>Just drinks and a few bites?</h3><p>Anyday, Boca Raton. Everyone knows this evening. The joke is written on screen, so it lands with the sound off, and the table does the rest.</p></figcaption></figure>
+  <figure><div class="film"><video data-src="v/kitchen.mp4" poster="v/kitchen.jpg" muted loop playsinline preload="none" aria-label="From kitchen to table, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
+   <figcaption><h3>From kitchen to table</h3><p>Anyday, Boca Raton. One line of text stays still while the film moves behind it, from the flame and the plating to a full dining room.</p></figcaption></figure>
+  <figure><div class="film"><video data-src="v/daynight.mp4" poster="v/daynight.jpg" muted loop playsinline preload="none" aria-label="Lunch to last song, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
+   <figcaption><h3>Lunch to last song</h3><p>Anyday, Boca Raton. A whole day in 23 seconds, from the first lunch table to the DJ, so one post shows every reason to come.</p></figcaption></figure>
+ </div>
+</section>
+
+<section class="ideas">
+ <h2 class="tall">Three films for your room</h2>
+
+ <article class="idea">
+  <div class="shot"><img src="v/archer.jpg" loading="lazy" alt="The archer statue at Silent H in an upright frame"><b style="bottom:15%">Wait until it lands</b></div>
+  <div class="plan"><h3 class="tall">Follow the arrow</h3>
+   <p>Your archer has been aiming across the dining room since opening night. This film shows what it hits.</p>
+   <dl><div><dt>First second</dt><dd>Close on the bow. The arrow goes.</dd></div>
+   <div><dt>Middle</dt><dd>The camera flies its line, past the bar, over the striped tables, through the pass.</dd></div>
+   <div><dt>Last shot</dt><dd>It arrives at the 44 oz tomahawk, as the knife goes in.</dd></div></dl></div>
+ </article>
+
+ <article class="idea">
+  <div class="shot"><img src="v/table.jpg" loading="lazy" alt="A striped marble table at Silent H covered with dishes and drinks"><b style="top:13%">Give it three seconds</b></div>
+  <div class="plan"><h3 class="tall">First sip</h3>
+   <p>The Electric Daisy arrives in a gold box, with a flower that makes the mouth go numb. The best picture of that drink is the face of the person trying it.</p>
+   <dl><div><dt>First second</dt><dd>The box opens at the table.</dd></div>
+   <div><dt>Middle</dt><dd>One guest, one sip, no cut. We stay on the face.</dd></div>
+   <div><dt>Last shot</dt><dd>The laugh, and the friend reaching for the glass.</dd></div></dl></div>
+ </article>
+
+ <article class="idea">
+  <div class="shot"><img src="v/mural.jpg" loading="lazy" alt="The mural and blue banquettes at Silent H in an upright frame"><b style="bottom:27%">How do you say our name?</b></div>
+  <div class="plan"><h3 class="tall">Silent, like hola</h3>
+   <p>People will get the name wrong, and that is a gift. It makes a small game that guests want to join, and it can come back with new faces every month.</p>
+   <dl><div><dt>First second</dt><dd>A guest at the door reads the sign out loud.</dd></div>
+   <div><dt>Middle</dt><dd>Guests, the bar and the kitchen each have a go.</dd></div>
+   <div><dt>Last shot</dt><dd>Someone says hola. The H fades from the screen.</dd></div></dl></div>
+ </article>
+
+ <p class="note">The pictures in this section are your own photographs, standing in until we film.</p>
+</section>
+
+<section class="month">
+ <h2 class="tall">A month of Silent H</h2>
+ <div class="lay">
+  <div class="why"><p>One film is a start. A page needs to look alive every week, so we would like to make all of it for you.</p>
+  <p>Six reels and one morning of photographs give you three posts a week, planned around your menu, your bar and your room. You approve the plan before we film, and everything arrives ready to post.</p>
+  <p>We never film and photograph at the same time. The two need different light, so each gets its own time and neither is a compromise.</p>
+  <p>Here is how a first month could look.</p></div>
+  <ol class="grid"><li class="reel"><img src="v/archer.jpg" loading="lazy" alt=""><b class="tall">Follow the arrow</b><span>Reel</span></li><li class="photos"><b class="tall">Tacos Olvidados</b><span>Photos</span></li><li class="reel"><img src="v/table.jpg" loading="lazy" alt=""><b class="tall">First sip</b><span>Reel</span></li><li class="photos"><b class="tall">The tomahawk</b><span>Photos</span></li><li class="reel"><b class="tall">Grandmother’s recipe</b><span>Reel</span></li><li class="photos"><b class="tall">Ensenada Dreams</b><span>Photos</span></li><li class="reel"><img src="v/mural.jpg" loading="lazy" alt=""><b class="tall">Silent, like hola</b><span>Reel</span></li><li class="photos"><b class="tall">Infladitas</b><span>Photos</span></li><li class="reel"><b class="tall">The doors at five</b><span>Reel</span></li><li class="photos"><b class="tall">El Favorito de Papá</b><span>Photos</span></li><li class="reel"><b class="tall">After midnight</b><span>Reel</span></li><li class="photos"><b class="tall">The mural</b><span>Photos</span></li></ol>
+ </div>
+</section>
+
+<section class="rates">
+ <h2 class="tall">Choose your month</h2>
+ <ol class="packs"><li><b class="tall">4</b><h3>reels</h3><p>One shoot day. One reel a week.</p><dl><div><dt>One time</dt><dd>$1,800</dd></div><div><dt>Per month, for three months</dt><dd>$1,650</dd></div></dl></li><li class="mid"><b class="tall">6</b><h3>reels</h3><p>Two shoot days. The month you see above, with the photo morning added.</p><dl><div><dt>One time</dt><dd>$2,600</dd></div><div><dt>Per month, for three months</dt><dd>$2,350</dd></div></dl></li><li><b class="tall">8</b><h3>reels</h3><p>Two full shoot days. Two reels a week.</p><dl><div><dt>One time</dt><dd>$3,200</dd></div><div><dt>Per month, for three months</dt><dd>$2,900</dd></div></dl></li></ol>
+ <p class="extra">Every package includes ideas and storyboards for your approval, lighting, edit, color and sound.</p>
+ <div class="big"><div class="frame still" aria-hidden="true"></div><div><h3>Add a photo morning</h3><p>A half day with the camera on photographs only. 25 edited pictures of food, drinks and the room, enough for six posts and your menu pages.</p></div><strong>+ $900</strong></div>
+ <div class="big"><div class="frame" aria-hidden="true"></div><div><h3>One commercial film</h3><p>A single cinematic film of 30 to 60 seconds, wide like the ones on your page now, for your website, press and launches. It takes a full shoot day of its own, and an upright cut for Instagram is included.</p></div><strong>from $3,900</strong></div>
+ <div class="terms"><div>
+  <p>Every reel is delivered upright for Instagram and TikTok, with a wide version on request. Two rounds of feedback per reel are included. First photographs arrive within a week, reels within 7 to 12 business days.</p>
+  <p>You can use everything on your own channels and website with no time limit. Paid advertising is quoted separately. A 50% deposit confirms the shoot date; monthly packages are paid before each month’s shoot.</p>
+ </div></div>
+</section>
+
+<section class="close">
+ <h2 class="tall">Can we see it in person?</h2>
+ <p>We are close by. We would be happy to stop in before service, walk the room with you and talk through what you need. A quick call works just as well.</p>
+ <div class="acts"><a href="mailto:hi@turtlehouseproductions.com?subject=Silent%20H%20and%20Turtle%20House">Email Leyla</a><a href="tel:+14074709303">Call 407 470 9303</a></div>
+ <div class="foot"><span>Turtle House Productions</span><span>New York &amp; Miami</span><a href="https://turtlehouseproductions.com">turtlehouseproductions.com</a></div>
+</section>
+
+<script>
+(()=>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W=151,T=25,N=14;
+const axes=k=>`"wdth" ${(W+(T-W)*k).toFixed(2)},"YOPQ" ${(44-8*k).toFixed(1)},"opsz" 144`;
+// each line keeps the same width at every step, so the letters can only grow upwards
+function grower(el,maxH){
+ const lines=[...el.children];let table=[],box=0,cap=1,last=0;
+ function measure(){
+  table=lines.map(s=>{const r=[];s.style.fontSize='100px';for(let i=0;i<=N;i++){s.style.fontVariationSettings=axes(i/N);r.push(s.getBoundingClientRect().width/100)}return r});
+  box=el.parentElement.clientWidth-parseFloat(getComputedStyle(el.parentElement).paddingLeft)-parseFloat(getComputedStyle(el.parentElement).paddingRight);
+  const full=table.reduce((a,r)=>a+box/r[N]*.86,0);cap=Math.min(1,maxH()/(full*1.09));
+  el.style.minHeight=(full*cap*1.09)+'px';draw(last);
+ }
+ function draw(k){last=k;lines.forEach((s,j)=>{const x=k*N,i=Math.min(N-1,Math.floor(x)),em=table[j][i]+(table[j][i+1]-table[j][i])*(x-i);
+  s.style.fontSize=(box*cap/em)+'px';s.style.lineHeight=1-.14*k;s.style.fontVariationSettings=axes(k)});el.style.paddingBottom=(.13*k*parseFloat(lines[lines.length-1].style.fontSize))+'px'}
+ return{measure,draw};
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const small=()=>innerWidth<=820||innerWidth<=innerHeight;
+const lead=grower(document.getElementById('lead'),()=>small()?innerHeight*.62:innerHeight-230);
+const same=grower(document.getElementById('same'),()=>small()?innerHeight*.17:innerHeight*.62);
+const turn=document.getElementById('turn'),pic=document.getElementById('pic'),wideP=document.getElementById('wideP'),tallP=document.getElementById('tallP');
+function scroll(){
+ const r=turn.getBoundingClientRect(),p=-r.top/(r.height-innerHeight);
+ let k=Math.min(1,Math.max(0,(p-.22)/.5));k=still?(k>.5?1:0):ease(k);
+ pic.style.height=(31.64+68.36*k)+'%';same.draw(k);
+ wideP.hidden=k>.5;tallP.hidden=k<=.5;
+}
+let queued=false;addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;scroll()})}},{passive:true});
+document.fonts.load('100px Tall').then(()=>{
+ lead.measure();same.measure();scroll();
+ let w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w&&small())return;w=innerWidth;lead.measure();same.measure();scroll()});
+ if(still){lead.draw(1);return}
+ const t0=performance.now()+500,step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1700));lead.draw(ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+});
+
+// films play muted while in view; one can have sound at a time
+const vids=[...document.querySelectorAll('video')];
+const label=v=>v.parentElement.querySelector('.sound').textContent=v.paused&&still?'Play film':v.muted?'Turn sound on':'Turn sound off';
+const load=v=>{if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src}};
+vids.forEach(v=>{
+ const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);near.disconnect()}}),{rootMargin:'60% 0px'});near.observe(v);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);if(!still)v.play().catch(()=>{})}else{v.pause();v.muted=true}label(v)}),{threshold:.3}).observe(v);
+ const tap=()=>{load(v);if(v.muted||v.paused){vids.forEach(o=>{if(o!==v){o.muted=true;label(o)}});v.muted=false;v.play().catch(()=>{})}else v.muted=true;label(v)};
+ v.addEventListener('click',tap);v.parentElement.querySelector('.sound').addEventListener('click',tap);
+});
+})();
+</script>
+</body>
+</html>
