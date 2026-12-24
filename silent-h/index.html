@@ -19,7 +19,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 img,video{display:block}
 .tall{font-weight:420;line-height:.88;font-variation-settings:"wdth" 25,"YOPQ" 36,"opsz" 144;font-kerning:normal;text-wrap:balance}
 
-/* lines that grow from wide to upright while keeping one width */
+/* lines that grow from wide to vertical while keeping one width */
 .grow{display:flex;flex-direction:column;justify-content:flex-end;line-height:1}
 .grow span{display:block;white-space:nowrap;width:max-content;font-weight:420}
 
@@ -40,7 +40,7 @@ img,video{display:block}
 .letter p{max-width:29em}
 .letter p+p{margin-top:.9em}
 
-/* wide to upright */
+/* wide to vertical */
 .turn{background:var(--bank);height:330svh}
 .hold{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,110px);align-items:center;padding:0 clamp(20px,9vw,150px) 0 var(--pad);overflow:hidden}
 .phone{height:min(84svh,860px);aspect-ratio:9/16;background:#000;border-radius:clamp(22px,2.6vw,38px);overflow:hidden;display:flex;align-items:center;box-shadow:0 0 0 9px #14100f}
@@ -168,105 +168,106 @@ figure{margin:0}
 <header class="open">
  <div class="say">
   <div class="from"><span>Turtle House Productions</span><span>For Silent H New York</span></div>
-  <h1 class="grow" id="lead" aria-label="Your room is tall. Film it that way."><span aria-hidden="true">Your room is tall.</span><span aria-hidden="true">Film it that way.</span></h1>
-  <p>Playing here: happy hour at Le Specialità, Coconut Grove. Filmed and edited by us.</p>
+  <h1 class="grow" id="lead" aria-label="Hola, Silent H! We’re Turtle House."><span aria-hidden="true">Hola, Silent H!</span><span aria-hidden="true">We’re Turtle House.</span></h1>
+  <p>This is from a happy hour shoot we did at Le Specialità in Coconut Grove.</p>
  </div>
  <div class="film first"><video src="v/happyhour.mp4" poster="v/happyhour.jpg" muted loop playsinline preload="auto" aria-label="Happy hour at Le Specialità: aperitivo stand, caviar, a toast"></video><button class="sound" type="button">Turn sound on</button></div>
 </header>
 
 <section class="letter"><div>
  <p>Hello Brooke,</p>
- <p>Thank you for asking to see our work. Below you will find four restaurant films, three ideas made for your room on West 13th Street, a plan for your first month, and our rates.</p>
- <p>While we were looking through your New York page, one thing stood out. We would start there.</p>
+ <p>Thank you so much for getting back to us! We put some of our restaurant videos here for you, with a few ideas for Silent H and our prices.</p>
+ <p>We also had a look at your Instagram, and there’s one thing we’d suggest first.</p>
 </div></section>
 
 <section class="turn" id="turn"><div class="hold">
  <div class="words">
-  <h2 class="grow" id="same" aria-label="Same room, held upright."><span aria-hidden="true">Same room,</span><span aria-hidden="true">held upright.</span></h2>
+  <h2 class="grow" id="same" aria-label="Same place, but vertical."><span aria-hidden="true">Same place,</span><span aria-hidden="true">but vertical.</span></h2>
   <div class="swap">
-   <p id="wideP">The films on your New York page are wide. On a phone, a wide film fills about a third of the screen. The rest goes unused.</p>
-   <p id="tallP" hidden>Turn the frame and the room fills all of it. The archer gets full height, and so do the tables, the lamps and the wall behind.</p>
+   <p id="wideP">Most of the videos on your New York page are horizontal. On a phone, they only take up about a third of the screen.</p>
+   <p id="tallP" hidden>A vertical video fills the whole phone, so people see a lot more of the restaurant.</p>
   </div>
  </div>
  <div class="phone"><img id="pic" src="v/room.jpg" alt="The Silent H dining room with the archer statue, first as a wide picture on a phone, then filling the whole screen"></div>
 </div></section>
 
 <section class="after"><div>
- <p>Instagram is watched upright, one full screen at a time. It is often the first look people get at a new restaurant. Your Toronto page already posts mostly upright films, and we think New York should too.</p>
- <p>We frame for the tall screen on set, so nothing is cropped into shape afterwards. If you also need a wide version for the website, we plan it into the same day.</p>
+ <p>Most people watch Instagram on their phones, and Reels are made for vertical video. Your Toronto page already does this really well, and we’d love to do the same for New York.</p>
+ <p>We film everything vertical from the start. If you need a horizontal version for your website too, just let us know before the shoot.</p>
 </div></section>
 
 <section class="films">
- <h2 class="tall">Three more, all upright</h2>
+ <h2 class="tall">A few more videos</h2>
  <div class="row">
   <figure><div class="film"><video data-src="v/justdrinks.mp4" poster="v/justdrinks.jpg" muted loop playsinline preload="none" aria-label="Just drinks and a few bites, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
-   <figcaption><h3>Just drinks and a few bites?</h3><p>Anyday, Boca Raton. Everyone knows this evening. The joke is written on screen, so it lands with the sound off, and the table does the rest.</p></figcaption></figure>
+   <figcaption><h3>Just drinks and a few bites?</h3><p>Anyday, Boca Raton</p></figcaption></figure>
   <figure><div class="film"><video data-src="v/kitchen.mp4" poster="v/kitchen.jpg" muted loop playsinline preload="none" aria-label="From kitchen to table, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
-   <figcaption><h3>From kitchen to table</h3><p>Anyday, Boca Raton. One line of text stays still while the film moves behind it, from the flame and the plating to a full dining room.</p></figcaption></figure>
-  <figure><div class="film"><video data-src="v/daynight.mp4" poster="v/daynight.jpg" muted loop playsinline preload="none" aria-label="Lunch to last song, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
-   <figcaption><h3>Lunch to last song</h3><p>Anyday, Boca Raton. A whole day in 23 seconds, from the first lunch table to the DJ, so one post shows every reason to come.</p></figcaption></figure>
+   <figcaption><h3>From kitchen to table</h3><p>Anyday, Boca Raton</p></figcaption></figure>
+  <figure><div class="film"><video data-src="v/daynight.mp4" poster="v/daynight.jpg" muted loop playsinline preload="none" aria-label="Day to night, Anyday"></video><button class="sound" type="button">Turn sound on</button></div>
+   <figcaption><h3>Day to night</h3><p>Anyday, Boca Raton</p></figcaption></figure>
  </div>
 </section>
 
 <section class="ideas">
- <h2 class="tall">Three films for your room</h2>
+ <h2 class="tall">Ideas for Silent H</h2>
 
  <article class="idea">
-  <div class="shot"><img src="v/archer.jpg" loading="lazy" alt="The archer statue at Silent H in an upright frame"><b style="bottom:15%">Wait until it lands</b></div>
+  <div class="shot"><img src="v/archer.jpg" loading="lazy" alt="The archer statue at Silent H"><b style="bottom:15%">Where is it going?</b></div>
   <div class="plan"><h3 class="tall">Follow the arrow</h3>
-   <p>Your archer has been aiming across the dining room since opening night. This film shows what it hits.</p>
-   <dl><div><dt>First second</dt><dd>Close on the bow. The arrow goes.</dd></div>
-   <div><dt>Middle</dt><dd>The camera flies its line, past the bar, over the striped tables, through the pass.</dd></div>
-   <div><dt>Last shot</dt><dd>It arrives at the 44 oz tomahawk, as the knife goes in.</dd></div></dl></div>
+   <p>The archer statue was the first thing we noticed in your photos, so we’d start there.</p>
+   <dl><div><dt>Start</dt><dd>A close-up of the bow.</dd></div>
+   <div><dt>Then</dt><dd>The camera follows the arrow past the bar and the tables.</dd></div>
+   <div><dt>End</dt><dd>It lands on the tomahawk.</dd></div></dl></div>
  </article>
 
  <article class="idea">
-  <div class="shot"><img src="v/table.jpg" loading="lazy" alt="A striped marble table at Silent H covered with dishes and drinks"><b style="top:13%">Give it three seconds</b></div>
+  <div class="shot"><img src="v/table.jpg" loading="lazy" alt="A table at Silent H with food and drinks"><b style="top:13%">Trying the Electric Daisy</b></div>
   <div class="plan"><h3 class="tall">First sip</h3>
-   <p>The Electric Daisy arrives in a gold box, with a flower that makes the mouth go numb. The best picture of that drink is the face of the person trying it.</p>
-   <dl><div><dt>First second</dt><dd>The box opens at the table.</dd></div>
-   <div><dt>Middle</dt><dd>One guest, one sip, no cut. We stay on the face.</dd></div>
-   <div><dt>Last shot</dt><dd>The laugh, and the friend reaching for the glass.</dd></div></dl></div>
+   <p>The Electric Daisy comes in a gold box, with a flower that makes your mouth go numb. We’d love to film someone trying it for the first time.</p>
+   <dl><div><dt>Start</dt><dd>The box opens at the table.</dd></div>
+   <div><dt>Then</dt><dd>They take a sip, and we keep filming.</dd></div>
+   <div><dt>End</dt><dd>Their reaction, and a friend asking to try it.</dd></div></dl></div>
  </article>
 
  <article class="idea">
-  <div class="shot"><img src="v/mural.jpg" loading="lazy" alt="The mural and blue banquettes at Silent H in an upright frame"><b style="bottom:27%">How do you say our name?</b></div>
-  <div class="plan"><h3 class="tall">Silent, like hola</h3>
-   <p>People will get the name wrong, and that is a gift. It makes a small game that guests want to join, and it can come back with new faces every month.</p>
-   <dl><div><dt>First second</dt><dd>A guest at the door reads the sign out loud.</dd></div>
-   <div><dt>Middle</dt><dd>Guests, the bar and the kitchen each have a go.</dd></div>
-   <div><dt>Last shot</dt><dd>Someone says hola. The H fades from the screen.</dd></div></dl></div>
+  <div class="shot"><img src="v/mural.jpg" loading="lazy" alt="The mural and blue seating at Silent H"><b style="bottom:27%">How do you say our name?</b></div>
+  <div class="plan"><h3 class="tall">Say the name</h3>
+   <p>We’d ask your guests how they say Silent H. It’s fun to watch, and it’s an easy way to tell people what the name means.</p>
+   <dl><div><dt>Start</dt><dd>We ask a few guests at the door.</dd></div>
+   <div><dt>Then</dt><dd>The bartenders and the chefs try it too.</dd></div>
+   <div><dt>End</dt><dd>Someone explains it’s the H in hola.</dd></div></dl></div>
  </article>
 
- <p class="note">The pictures in this section are your own photographs, standing in until we film.</p>
+ <p class="note">We used your own photos here, just to show the ideas.</p>
 </section>
 
 <section class="month">
- <h2 class="tall">A month of Silent H</h2>
+ <h2 class="tall">Your first month</h2>
  <div class="lay">
-  <div class="why"><p>One film is a start. A page needs to look alive every week, so we would like to make all of it for you.</p>
-  <p>Six reels and one morning of photographs give you three posts a week, planned around your menu, your bar and your room. You approve the plan before we film, and everything arrives ready to post.</p>
-  <p>We never film and photograph at the same time. The two need different light, so each gets its own time and neither is a compromise.</p>
-  <p>Here is how a first month could look.</p></div>
-  <ol class="grid"><li class="reel"><img src="v/archer.jpg" loading="lazy" alt=""><b class="tall">Follow the arrow</b><span>Reel</span></li><li class="photos"><b class="tall">Tacos Olvidados</b><span>Photos</span></li><li class="reel"><img src="v/table.jpg" loading="lazy" alt=""><b class="tall">First sip</b><span>Reel</span></li><li class="photos"><b class="tall">The tomahawk</b><span>Photos</span></li><li class="reel"><b class="tall">Grandmother’s recipe</b><span>Reel</span></li><li class="photos"><b class="tall">Ensenada Dreams</b><span>Photos</span></li><li class="reel"><img src="v/mural.jpg" loading="lazy" alt=""><b class="tall">Silent, like hola</b><span>Reel</span></li><li class="photos"><b class="tall">Infladitas</b><span>Photos</span></li><li class="reel"><b class="tall">The doors at five</b><span>Reel</span></li><li class="photos"><b class="tall">El Favorito de Papá</b><span>Photos</span></li><li class="reel"><b class="tall">After midnight</b><span>Reel</span></li><li class="photos"><b class="tall">The mural</b><span>Photos</span></li></ol>
+  <div class="why"><p>We’d love to take care of all the photos and videos for your Instagram, not just one reel.</p>
+  <p>For example, 6 reels and one photo shoot would give you about three posts a week. We plan everything with you, and you approve the ideas before we film.</p>
+  <p>We do photos and videos separately because they need different lighting. They both come out much better that way.</p>
+  <p>A month could look something like this:</p></div>
+  <ol class="grid"><li class="reel"><img src="v/archer.jpg" loading="lazy" alt=""><b class="tall">Follow the arrow</b><span>Reel</span></li><li class="photos"><b class="tall">Tacos Olvidados</b><span>Photos</span></li><li class="reel"><img src="v/table.jpg" loading="lazy" alt=""><b class="tall">First sip</b><span>Reel</span></li><li class="photos"><b class="tall">The tomahawk</b><span>Photos</span></li><li class="reel"><b class="tall">Meet the chef</b><span>Reel</span></li><li class="photos"><b class="tall">Ensenada Dreams</b><span>Photos</span></li><li class="reel"><img src="v/mural.jpg" loading="lazy" alt=""><b class="tall">Say the name</b><span>Reel</span></li><li class="photos"><b class="tall">Infladitas</b><span>Photos</span></li><li class="reel"><b class="tall">Getting ready to open</b><span>Reel</span></li><li class="photos"><b class="tall">El Favorito de Papá</b><span>Photos</span></li><li class="reel"><b class="tall">Late night at the bar</b><span>Reel</span></li><li class="photos"><b class="tall">The mural</b><span>Photos</span></li></ol>
  </div>
 </section>
 
 <section class="rates">
- <h2 class="tall">Choose your month</h2>
- <ol class="packs"><li><b class="tall">4</b><h3>reels</h3><p>One shoot day. One reel a week.</p><dl><div><dt>One time</dt><dd>$1,800</dd></div><div><dt>Per month, for three months</dt><dd>$1,650</dd></div></dl></li><li class="mid"><b class="tall">6</b><h3>reels</h3><p>Two shoot days. The month you see above, with the photo morning added.</p><dl><div><dt>One time</dt><dd>$2,600</dd></div><div><dt>Per month, for three months</dt><dd>$2,350</dd></div></dl></li><li><b class="tall">8</b><h3>reels</h3><p>Two full shoot days. Two reels a week.</p><dl><div><dt>One time</dt><dd>$3,200</dd></div><div><dt>Per month, for three months</dt><dd>$2,900</dd></div></dl></li></ol>
- <p class="extra">Every package includes ideas and storyboards for your approval, lighting, edit, color and sound.</p>
- <div class="big"><div class="frame still" aria-hidden="true"></div><div><h3>Add a photo morning</h3><p>A half day with the camera on photographs only. 25 edited pictures of food, drinks and the room, enough for six posts and your menu pages.</p></div><strong>+ $900</strong></div>
- <div class="big"><div class="frame" aria-hidden="true"></div><div><h3>One commercial film</h3><p>A single cinematic film of 30 to 60 seconds, wide like the ones on your page now, for your website, press and launches. It takes a full shoot day of its own, and an upright cut for Instagram is included.</p></div><strong>from $3,900</strong></div>
+ <h2 class="tall">Our packages</h2>
+ <ol class="packs"><li><b class="tall">4</b><h3>reels</h3><p>1 shoot day. About one reel a week.</p><dl><div><dt>One time</dt><dd>$1,800</dd></div><div><dt>Monthly, for 3 months</dt><dd>$1,650</dd></div></dl></li><li class="mid"><b class="tall">6</b><h3>reels</h3><p>2 shoot days. Add a photo shoot and you get the month above.</p><dl><div><dt>One time</dt><dd>$2,600</dd></div><div><dt>Monthly, for 3 months</dt><dd>$2,350</dd></div></dl></li><li><b class="tall">8</b><h3>reels</h3><p>2 full shoot days. About two reels a week.</p><dl><div><dt>One time</dt><dd>$3,200</dd></div><div><dt>Monthly, for 3 months</dt><dd>$2,900</dd></div></dl></li></ol>
+ <p class="extra">Everything is included: ideas, planning, filming, lighting, editing and sound.</p>
+ <div class="big"><div class="frame still" aria-hidden="true"></div><div><h3>Add a photo shoot</h3><p>Half a day just for photos. You get 25 edited photos of the food, the drinks and the restaurant.</p></div><strong>+ $900</strong></div>
+ <div class="big"><div class="frame" aria-hidden="true"></div><div><h3>Commercial video</h3><p>One 30 to 60 second video, horizontal like the ones you have now. These take more work, so we spend a full day on just one. You also get a vertical version for Instagram.</p></div><strong>from $3,900</strong></div>
  <div class="terms"><div>
-  <p>Every reel is delivered upright for Instagram and TikTok, with a wide version on request. Two rounds of feedback per reel are included. First photographs arrive within a week, reels within 7 to 12 business days.</p>
-  <p>You can use everything on your own channels and website with no time limit. Paid advertising is quoted separately. A 50% deposit confirms the shoot date; monthly packages are paid before each month’s shoot.</p>
+  <p>Photos are usually ready within a week, and reels within 7 to 12 business days. Each reel comes with two rounds of changes.</p>
+  <p>You can use everything on your social media and website for as long as you like. If you’d like to use a video as a paid ad, let us know and we’ll send you a separate price.</p>
+  <p>We ask for a 50% deposit to book the date. Monthly packages are paid before each month’s shoot.</p>
  </div></div>
 </section>
 
 <section class="close">
- <h2 class="tall">Can we see it in person?</h2>
- <p>We are close by. We would be happy to stop in before service, walk the room with you and talk through what you need. A quick call works just as well.</p>
+ <h2 class="tall">Want to connect?</h2>
+ <p>We’re right across the river, so we’d be happy to stop by and meet you in person. If a quick call is easier, that works too. Looking forward to hearing from you!</p>
  <div class="acts"><a href="mailto:hi@turtlehouseproductions.com?subject=Silent%20H%20and%20Turtle%20House">Email Leyla</a><a href="tel:+14074709303">Call 407 470 9303</a></div>
  <div class="foot"><span>Turtle House Productions</span><span>New York &amp; Miami</span><a href="https://turtlehouseproductions.com">turtlehouseproductions.com</a></div>
 </section>
